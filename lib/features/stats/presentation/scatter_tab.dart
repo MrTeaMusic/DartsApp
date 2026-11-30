@@ -337,8 +337,6 @@ class _FocusCard extends StatelessWidget {
                     label: Text(scatterFieldName(x.field)),
                     selected: x == f,
                     showCheckmark: false,
-                    visualDensity: VisualDensity.compact,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     onSelected: (_) => onSelect(x),
                   ),
                 ],

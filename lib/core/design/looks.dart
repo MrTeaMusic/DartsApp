@@ -21,7 +21,10 @@ class LookPalette {
     required this.secondary,
     required this.onSecondary,
     required this.colors,
-  });
+    Color? fill,
+    Color? accentText,
+  })  : fill = fill ?? primary,
+        accentText = accentText ?? primary;
 
   final Brightness brightness;
   final Color background;
@@ -35,6 +38,14 @@ class LookPalette {
   final Color secondary;
   final Color onSecondary;
   final DartColors colors;
+
+  /// Gefüllte Akzentflächen mit [onPrimary] darauf (Schalter, Auswahl).
+  /// Weiß darauf hat mindestens 4,5:1.
+  final Color fill;
+
+  /// Akzentfarbe für Schrift auf dem Hintergrund (Text-Links, Reiter).
+  /// Hat auf [background] und [surface] mindestens 4,5:1.
+  final Color accentText;
 }
 
 abstract final class LookPalettes {
@@ -59,6 +70,8 @@ abstract final class LookPalettes {
     secondary: Color(0xFFF5F6FA),
     onSecondary: Color(0xFF07090F),
     colors: DartColors.dark,
+    // Rot als Schrift: #E3122C hat auf Schwarz nur 4,2:1.
+    accentText: Color(0xFFFF3B4E),
   );
 
   /// Clean hell: Systemgrau, weiße Karten, ruhiges Blau.
@@ -70,7 +83,8 @@ abstract final class LookPalettes {
     outline: Color(0xFFE2E2E8),
     text: Color(0xFF1C1C1E),
     muted: Color(0xFF6E6E73),
-    primary: Color(0xFF0A7AFF),
+    // #0A7AFF hatte als Schrift nur 3,6:1 und Weiß darauf 4,0:1.
+    primary: Color(0xFF0066D6),
     onPrimary: Colors.white,
     secondary: Color(0xFF1C1C1E),
     onSecondary: Colors.white,
@@ -90,6 +104,8 @@ abstract final class LookPalettes {
     onPrimary: Colors.white,
     secondary: Color(0xFFF5F5F7),
     onSecondary: Colors.black,
+    // Weiß auf #0A84FF hat nur 3,7:1.
+    fill: Color(0xFF0071E3),
     colors: DartColors(
       boardBlack: AppPalette.boardBlack,
       boardCream: AppPalette.boardCream,
@@ -181,6 +197,9 @@ abstract final class LookPalettes {
     onPrimary: Colors.white,
     secondary: Color(0xFFFFFFFF),
     onSecondary: Color(0xFF17181C),
+    fill: Color(0xFF0955DF),
+    // #1F6BFF hat auf dem Marineblau nur 4,1:1.
+    accentText: Color(0xFF4D8DFF),
     colors: DartColors(
       boardBlack: AppPalette.boardBlack,
       boardCream: AppPalette.boardCream,

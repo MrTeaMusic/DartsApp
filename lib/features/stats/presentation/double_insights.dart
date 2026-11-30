@@ -91,8 +91,6 @@ class _DoubleFocusCardState extends State<DoubleFocusCard> {
             label: Text(doubleName(n)),
             selected: n == selected,
             showCheckmark: false,
-            visualDensity: VisualDensity.compact,
-            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             labelPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
             onSelected: widget.stats[n] == null ? null : (_) => setState(() => _picked = n),
           ),

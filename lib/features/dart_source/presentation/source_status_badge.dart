@@ -26,7 +26,10 @@ extension DartSourceKindLabel on DartSourceKind {
 
 /// Zeigt Quelle und Verbindungsstatus. Tippen öffnet die Debug-Ansicht.
 class SourceStatusBadge extends ConsumerWidget {
-  const SourceStatusBadge({super.key, this.compact = false});
+  const SourceStatusBadge({super.key, this.compact = false, this.dotOnly = false});
+
+  /// Nur der Statuspunkt (Text als Tooltip), für Telefone in der Spielansicht.
+  final bool dotOnly;
 
   /// Nur der Status ohne Quelle, für schmale Kopfzeilen.
   final bool compact;
@@ -43,6 +46,7 @@ class SourceStatusBadge extends ConsumerWidget {
       label: compact ? label : '${source.kind.label(l10n)} · $label',
       color: color,
       pulsing: pulsing,
+      dotOnly: dotOnly,
       onTap: () => context.go(Routes.debug),
     );
   }

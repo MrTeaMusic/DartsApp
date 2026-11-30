@@ -169,7 +169,8 @@ class GamePlayScreen extends ConsumerWidget {
           ),
           title: _gameTitle(context, l10n.gameTitle(active.gameId)),
           actions: [
-            SourceStatusBadge(compact: MediaQuery.sizeOf(context).width < 600),
+            // Auf dem Telefon nur der Punkt, sonst wird der Spielname abgeschnitten.
+            SourceStatusBadge(compact: MediaQuery.sizeOf(context).width < 600, dotOnly: MediaQuery.sizeOf(context).width < 480),
             const BoardHelpButton(),
             const SizedBox(width: AppSpacing.xs),
             const CallerMuteButton(),

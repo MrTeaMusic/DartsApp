@@ -373,14 +373,14 @@ abstract final class DartLooks {
     ),
     kicker: TextStyle(
       fontFamily: inter,
-      fontSize: 11,
+      fontSize: 12,
       height: 1.2,
       fontWeight: FontWeight.w600,
       letterSpacing: 1.1,
     ),
     sectionTitle: TextStyle(
       fontFamily: inter,
-      fontSize: 11,
+      fontSize: 12,
       height: 1.2,
       fontWeight: FontWeight.w600,
       letterSpacing: 1.2,

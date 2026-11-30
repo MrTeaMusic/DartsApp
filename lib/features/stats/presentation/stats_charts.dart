@@ -15,7 +15,7 @@ import 'stats_widgets.dart';
 TextStyle? _axis(BuildContext context) => Theme.of(context)
     .textTheme
     .bodySmall
-    ?.copyWith(fontSize: 11, color: context.dartColors.textMuted, fontFeatures: DartLooks.tabular);
+    ?.copyWith(fontSize: 12, color: context.dartColors.textMuted, fontFeatures: DartLooks.tabular);
 
 TextStyle _tooltip(BuildContext context) =>
     (Theme.of(context).textTheme.titleSmall ?? const TextStyle()).copyWith(fontSize: 12, height: 1.35);

@@ -144,6 +144,8 @@ class StatsScreen extends ConsumerWidget {
               const SizedBox(width: AppSpacing.xs),
               if (player != null)
                 Chip(avatar: const Icon(Icons.person_rounded, size: 18), label: Text(player.name)),
+              // Abstand zum Rand wie beim Inhalt (die Lücke danach rechnet mit Symbolknöpfen).
+              const SizedBox(width: AppSpacing.s),
             ],
             bottom: TabBar(
               key: const Key('stats-tabs'),

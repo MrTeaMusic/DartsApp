@@ -85,7 +85,7 @@ abstract final class AppTypography {
           bodySmall: TextStyle(fontFamily: b, fontSize: 13, height: 1.45, color: muted),
           labelLarge: TextStyle(fontFamily: b, fontSize: 15, fontWeight: FontWeight.w600, color: text, letterSpacing: -0.1),
           labelMedium: TextStyle(fontFamily: b, fontSize: 13, fontWeight: FontWeight.w500, color: muted),
-          labelSmall: TextStyle(fontFamily: b, fontSize: 11.5, fontWeight: FontWeight.w500, color: muted),
+          labelSmall: TextStyle(fontFamily: b, fontSize: 12, fontWeight: FontWeight.w500, color: muted),
         );
       case DartLookId.arena:
         return TextTheme(
@@ -103,7 +103,7 @@ abstract final class AppTypography {
           bodySmall: TextStyle(fontFamily: b, fontSize: 13, height: 1.45, color: muted),
           labelLarge: TextStyle(fontFamily: b, fontSize: 15, fontWeight: FontWeight.w700, color: text),
           labelMedium: TextStyle(fontFamily: b, fontSize: 13, fontWeight: FontWeight.w600, color: muted),
-          labelSmall: TextStyle(fontFamily: b, fontSize: 11.5, fontWeight: FontWeight.w600, color: muted),
+          labelSmall: TextStyle(fontFamily: b, fontSize: 12, fontWeight: FontWeight.w600, color: muted),
         );
       case DartLookId.lab:
         return TextTheme(
@@ -120,8 +120,8 @@ abstract final class AppTypography {
           bodyMedium: TextStyle(fontFamily: b, fontSize: 13, height: 1.45, color: text),
           bodySmall: TextStyle(fontFamily: b, fontSize: 12, height: 1.4, color: muted),
           labelLarge: TextStyle(fontFamily: b, fontSize: 13.5, fontWeight: FontWeight.w600, color: text, letterSpacing: 0.1),
-          labelMedium: TextStyle(fontFamily: b, fontSize: 11, fontWeight: FontWeight.w600, color: muted, letterSpacing: 0.9),
-          labelSmall: TextStyle(fontFamily: b, fontSize: 10, fontWeight: FontWeight.w600, color: muted, letterSpacing: 1),
+          labelMedium: TextStyle(fontFamily: b, fontSize: 12.5, fontWeight: FontWeight.w600, color: muted, letterSpacing: 0.8),
+          labelSmall: TextStyle(fontFamily: b, fontSize: 12, fontWeight: FontWeight.w600, color: muted, letterSpacing: 0.6),
         );
     }
   }
@@ -154,7 +154,7 @@ abstract final class AppTheme {
     final solid = isTv || isArena;
     // Runde Formen: Clean und Arena.
     final pill = look.pill;
-    final accentFill = isArena ? _arenaButton : p.primary;
+    final accentFill = p.fill;
     final scheme = ColorScheme(
       brightness: p.brightness,
       primary: p.primary,
@@ -242,8 +242,8 @@ abstract final class AppTheme {
           padding: EdgeInsets.symmetric(horizontal: pill ? AppSpacing.xl : AppSpacing.l + 4),
           shape: buttonShape,
           textStyle: textTheme.labelLarge,
-          backgroundColor: isArena ? _arenaButton : null,
-          foregroundColor: isArena ? Colors.white : null,
+          backgroundColor: accentFill,
+          foregroundColor: p.onPrimary,
           disabledBackgroundColor: p.surfaceHigh,
         ),
       ),
@@ -264,7 +264,7 @@ abstract final class AppTheme {
         ),
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(shape: buttonShape, textStyle: textTheme.labelLarge),
+        style: TextButton.styleFrom(shape: buttonShape, textStyle: textTheme.labelLarge, foregroundColor: p.accentText),
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(shape: pill ? const CircleBorder() : rounded(look.radiusM)),
@@ -328,7 +328,7 @@ abstract final class AppTheme {
         ),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: isTv ? p.text : (isArena ? Colors.white : p.primary),
+        labelColor: isTv ? p.text : (isArena ? Colors.white : p.accentText),
         unselectedLabelColor: p.muted,
         labelStyle: isTv ? textTheme.labelLarge?.copyWith(fontSize: 18) : textTheme.labelLarge,
         unselectedLabelStyle: isTv ? textTheme.labelLarge?.copyWith(fontSize: 18) : textTheme.labelLarge,

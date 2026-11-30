@@ -646,7 +646,7 @@ class PeriodCompareCard extends StatelessWidget {
                       if (detail != null)
                         Text(
                           detail,
-                          style: theme.textTheme.bodySmall?.copyWith(fontSize: 11),
+                          style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),

@@ -206,7 +206,8 @@ class MatchPlayScreen extends ConsumerWidget {
           ),
           title: Text(state.ended ? l10n.matchResultTitle : legLabel),
           actions: [
-            SourceStatusBadge(compact: MediaQuery.sizeOf(context).width < 600),
+            // Auf dem Telefon nur der Punkt, sonst wird der Spielname abgeschnitten.
+            SourceStatusBadge(compact: MediaQuery.sizeOf(context).width < 600, dotOnly: MediaQuery.sizeOf(context).width < 480),
             const BoardHelpButton(),
             const SizedBox(width: AppSpacing.xs),
             const CallerMuteButton(),

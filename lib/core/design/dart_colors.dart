@@ -138,10 +138,11 @@ class DartColors extends ThemeExtension<DartColors> {
     boardSurround: Color(0xFF1C1C1E),
     boardNumbers: Color(0xFFF4F5F2),
     hitGlow: Color(0xFF1FA855),
-    highlight: Color(0xFFD99400),
+    // Dunkler als vorher (#D99400, 2,6:1 auf Weiß), damit Schrift lesbar ist.
+    highlight: Color(0xFFA86400),
     setupHint: Color(0xFF0277BD),
     success: Color(0xFF1FA855),
-    warning: Color(0xFFC77700),
+    warning: Color(0xFF9E5F00),
     danger: Color(0xFFE5352B),
     textMuted: Color(0xFF6E6E73),
     surfaceHigh: Color(0xFFEDEDF2),

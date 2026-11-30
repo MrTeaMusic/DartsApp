@@ -279,6 +279,7 @@ class StatusPill extends StatelessWidget {
     required this.color,
     this.pulsing = false,
     this.onTap,
+    this.dotOnly = false,
   });
 
   final String label;
@@ -286,10 +287,37 @@ class StatusPill extends StatelessWidget {
   final bool pulsing;
   final VoidCallback? onTap;
 
+  /// Nur der Punkt (48 px Tippfläche, Text als Tooltip und für Screenreader),
+  /// damit in schmalen Kopfzeilen der Titel nicht abgeschnitten wird.
+  final bool dotOnly;
+
   @override
   Widget build(BuildContext context) {
     final look = context.look;
     final radius = BorderRadius.circular(look.pill ? AppRadii.pill : look.radiusS);
+    if (dotOnly) {
+      return Tooltip(
+        message: label,
+        child: Semantics(
+          label: label,
+          button: onTap != null,
+          child: InkResponse(
+            onTap: onTap,
+            radius: 24,
+            child: SizedBox.square(
+              dimension: 48,
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.all(AppSpacing.s - 1),
+                  decoration: BoxDecoration(color: color.withValues(alpha: 0.14), shape: BoxShape.circle),
+                  child: _Dot(color: color, pulsing: pulsing),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     final style = look.id == DartLookId.tv
         ? look.kicker.copyWith(color: color, fontSize: 14, letterSpacing: 0.8)
         : Theme.of(context).textTheme.labelMedium?.copyWith(color: color, letterSpacing: look.id == DartLookId.lab ? 0.4 : 0);
@@ -364,7 +392,10 @@ class _DotState extends State<_Dot> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final square = !context.look.pill;
     return FadeTransition(
-      opacity: widget.pulsing ? Tween(begin: 0.35, end: 1.0).animate(_c) : const AlwaysStoppedAnimation(1),
+      // „Bewegung reduzieren“ im System: kein Pulsieren.
+      opacity: widget.pulsing && !MediaQuery.disableAnimationsOf(context)
+          ? Tween(begin: 0.35, end: 1.0).animate(_c)
+          : const AlwaysStoppedAnimation(1),
       child: Container(
         width: 8,
         height: 8,
