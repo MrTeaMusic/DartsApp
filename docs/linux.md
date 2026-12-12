@@ -1,7 +1,6 @@
 # DartLab unter Linux und auf dem Raspberry Pi
 
-Stand: Vorbereitung für ein späteres Installationsskript (Raspberry Pi mit
-Raspberry Pi OS). Das Skript selbst gibt es noch nicht.
+Einrichtungsskript für den Raspberry Pi 5: `tools/raspberry-pi/` (README dort).
 
 ## Builds
 
