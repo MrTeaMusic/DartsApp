@@ -138,6 +138,18 @@ class SettingsScreen extends ConsumerWidget {
                   secondary: const Icon(Icons.timer_outlined),
                 ),
               ),
+              const SizedBox(height: AppSpacing.m),
+              AppCard(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                child: SwitchListTile(
+                  key: const Key('reduce-animations-switch'),
+                  value: settings.reduceAnimations,
+                  onChanged: (v) => notifier.update((x) => x.copyWith(reduceAnimations: v)),
+                  title: Text(l10n.settingsReduceAnimations),
+                  subtitle: Text(l10n.settingsReduceAnimationsHint),
+                  secondary: const Icon(Icons.motion_photos_paused_outlined),
+                ),
+              ),
               const SizedBox(height: AppSpacing.l),
               Kicker(l10n.settingsBotPace),
               const SizedBox(height: AppSpacing.s),

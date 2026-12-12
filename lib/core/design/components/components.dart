@@ -334,20 +334,30 @@ class _Dot extends StatefulWidget {
 }
 
 class _DotState extends State<_Dot> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100), value: 1);
+
+  /// „Animationen sparen“ (MediaQuery.disableAnimations): Punkt leuchtet ruhig.
+  bool _still = false;
+
+  bool get _pulse => widget.pulsing && !_still;
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.pulsing) _c.repeat(reverse: true);
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    _sync();
   }
 
   @override
   void didUpdateWidget(_Dot old) {
     super.didUpdateWidget(old);
-    if (widget.pulsing && !_c.isAnimating) {
+    _sync();
+  }
+
+  void _sync() {
+    if (_pulse && !_c.isAnimating) {
       _c.repeat(reverse: true);
-    } else if (!widget.pulsing && _c.isAnimating) {
+    } else if (!_pulse && _c.isAnimating) {
       _c
         ..stop()
         ..value = 1;
@@ -364,7 +374,7 @@ class _DotState extends State<_Dot> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final square = !context.look.pill;
     return FadeTransition(
-      opacity: widget.pulsing ? Tween(begin: 0.35, end: 1.0).animate(_c) : const AlwaysStoppedAnimation(1),
+      opacity: _pulse ? Tween(begin: 0.35, end: 1.0).animate(_c) : const AlwaysStoppedAnimation(1),
       child: Container(
         width: 8,
         height: 8,

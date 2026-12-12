@@ -35,6 +35,7 @@ class DartLabApp extends ConsumerWidget {
     // TV, Lab und Arena sind immer dunkel; nur Clean folgt der Helligkeit.
     final themeMode = look.supportsLight ? ref.watch(settingsProvider.select((s) => s.themeMode)) : ThemeMode.dark;
     final router = ref.watch(routerProvider);
+    final reduceAnimations = ref.watch(settingsProvider.select((s) => s.reduceAnimations));
     // Dauerhaft aktiv halten, damit nichts verloren geht, solange der
     // jeweilige Bildschirm nicht offen ist.
     ref
@@ -71,7 +72,13 @@ class DartLabApp extends ConsumerWidget {
       themeMode: themeMode,
       routerConfig: router,
       builder: (context, child) {
-        final app = _FullscreenShortcuts(child: child ?? const SizedBox());
+        // „Animationen sparen“ (oder die Systemeinstellung): Dauer-Animationen
+        // fragen MediaQuery.disableAnimationsOf und bleiben dann ruhig.
+        final media = MediaQuery.of(context);
+        final app = MediaQuery(
+          data: media.copyWith(disableAnimations: media.disableAnimations || reduceAnimations),
+          child: _FullscreenShortcuts(child: child ?? const SizedBox()),
+        );
         final prompted = lite ? app : ImportPromptHost(child: app);
         // Arena: Marineblau mit den Dreiecken hinter allen Seiten (die
         // Scaffolds sind in diesem Look durchsichtig).

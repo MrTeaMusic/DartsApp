@@ -3442,6 +3442,8 @@
   "statsTabTempo": "Tempo",
   "settingsTempoHint": "Wurftempo anzeigen",
   "settingsTempoHintHint": "Zeigt in der Spielansicht leise die Zeit der Aufnahme. Ohne Countdown und ohne Warnfarben.",
+  "settingsReduceAnimations": "Animationen sparen",
+  "settingsReduceAnimationsHint": "Zielfelder und Status-Punkte leuchten ruhig, statt dauernd zu pulsieren. Entlastet schwache Rechner wie den Raspberry Pi.",
   "tempoLiveVisit": "Aufnahme {time}",
   "@tempoLiveVisit": {
     "placeholders": {

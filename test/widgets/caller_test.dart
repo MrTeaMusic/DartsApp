@@ -98,6 +98,9 @@ void main() {
     await tester.pumpAndSettle();
     final toggle = find.byKey(const Key('caller-enabled'));
     await tester.scrollUntilVisible(toggle, 300, scrollable: find.byType(Scrollable).last);
+    // Ganz ins Bild holen, sonst kann der Schalter knapp am Rand liegen.
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
     expect(c.read(callerSettingsProvider).enabled, isTrue);
     expect(find.byKey(const Key('caller-language')), findsOneWidget);
 

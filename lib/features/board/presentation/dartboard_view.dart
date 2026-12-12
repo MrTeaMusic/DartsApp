@@ -101,7 +101,20 @@ class _DartboardViewState extends ConsumerState<DartboardView> with TickerProvid
   double get hitProgress => _hit.value;
 
   @override
-  double get highlightStrength => 0.45 + 0.55 * Curves.easeInOut.transform(_pulse.value);
+  double get highlightStrength => _still ? 1 : 0.45 + 0.55 * Curves.easeInOut.transform(_pulse.value);
+
+  /// „Animationen sparen“: Zielfelder leuchten ruhig statt zu pulsieren.
+  bool _still = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (still != _still) {
+      _still = still;
+      _syncPulse();
+    }
+  }
 
   @override
   double get flashStrength => 1 - Curves.easeIn.transform(_hit.value);
@@ -128,7 +141,7 @@ class _DartboardViewState extends ConsumerState<DartboardView> with TickerProvid
   }
 
   void _syncPulse() {
-    if (widget.highlighted.isNotEmpty) {
+    if (widget.highlighted.isNotEmpty && !_still) {
       _pulse.repeat(reverse: true);
     } else {
       _pulse.stop();

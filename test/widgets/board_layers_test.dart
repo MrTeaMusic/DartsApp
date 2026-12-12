@@ -1,8 +1,10 @@
 import 'package:dartlab/core/router/app_router.dart';
+import 'package:dartlab/core/settings/app_settings.dart';
 import 'package:dartlab/features/board/presentation/dartboard_painter.dart';
 import 'package:dartlab/features/board/presentation/dartboard_view.dart';
 import 'package:dartlab/features/games/domain/game_catalog.dart';
 import 'package:dartlab/features/games/presentation/active_game_controller.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -65,5 +67,38 @@ void main() {
     // Die gerasterte Scheibe bleibt dieselbe.
     expect(identical(base, base2), isTrue);
     expect(identical(overlay, overlay2), isTrue);
+  });
+
+  testWidgets('„Animationen sparen“: Ziel leuchtet ruhig, nichts wird neu gezeichnet', (tester) async {
+    final c = await pumpApp(tester);
+    await c.read(settingsProvider.notifier).update((s) => s.copyWith(reduceAnimations: true));
+    await c.read(activeGameProvider.notifier).start(GameCatalog.byId('x01')!, const {'startScore': 40}, seed: 7);
+    c.read(routerProvider).go(Routes.play);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final (_, overlay) = layers(tester);
+    expect((overlay as DartboardPainter).highlighted, isNotEmpty);
+    expect(overlay.animation!.highlightStrength, 1);
+
+    final painted = <RenderObject>[];
+    debugOnProfilePaint = painted.add;
+    addTearDown(() => debugOnProfilePaint = null);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    debugOnProfilePaint = null;
+    expect(painted, isEmpty);
+    expect(tester.hasRunningAnimations, isFalse);
+  });
+
+  test('„Animationen sparen“ ist nur unter Linux von Haus aus an', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    expect(AppSettings.defaultReduceAnimations, isTrue);
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    expect(AppSettings.defaultReduceAnimations, isFalse);
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    expect(AppSettings.defaultReduceAnimations, isFalse);
+    debugDefaultTargetPlatformOverride = null;
   });
 }
