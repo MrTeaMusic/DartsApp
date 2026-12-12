@@ -32,6 +32,7 @@ Optionen: `--no-kiosk` (DartLab nicht automatisch starten), `--uninstall`
 | DartLab | neuestes Release `DartLab-linux-arm64.tar.gz` nach `~/dartlab`, Befehl `dartlab-update`, Update bei jedem Start, Dart-Quelle beim ersten Mal auf Autodarts lokal |
 | Desktop | Symbole + Startmenü: Autodarts Desktop, DartLab, Autodarts Play (Chromium-App-Fenster) |
 | Autostart | Autodarts Desktop; DartLab im Vollbild, sobald Port 3180 antwortet (Esc/F11 = Vollbild aus) |
+| Grafik | DartLab läuft auf dem Pi 5 über X11 (`GDK_BACKEND=x11`), weil unter Wayland kein OpenGL-Kontext entsteht (auf echtem Pi 5 geprüft, 2026-12-12) |
 
 Protokolle: `~/morphlab-setup.log`, `~/.cache/dartlab-start.log`.
 

@@ -238,11 +238,20 @@ log="\$HOME/.cache/dartlab-start.log"; mkdir -p "\${log%/*}"
   timeout 180 "$BIN/dartlab-update" --quiet || echo "Update übersprungen."
   "$BIN/morphlab-wait-autodarts" 90 || echo "Autodarts antwortet nicht auf 3180, starte DartLab trotzdem."
 } >>"\$log" 2>&1
+# Auf dem Pi 5 scheitert der OpenGL-Kontext unter Wayland ("No available
+# configurations for the given pixel format"), über XWayland (X11) läuft
+# DartLab. Auf Bens Pi 5 am 2026-12-12 so geprüft.
+export GDK_BACKEND=x11
 exec "$DARTLAB_DIR/dartlab" --fullscreen
 EOF
 chmod +x "$BIN/dartlab-start"
 
-"$BIN/dartlab-update"
+if pgrep -x dartlab >/dev/null; then
+  warn "DartLab läuft gerade, Update übersprungen (passiert beim nächsten Start)."
+else
+  "$BIN/dartlab-update"
+fi
+[[ -x "$DARTLAB_DIR/dartlab" ]] || die "DartLab fehlt in $DARTLAB_DIR."
 ok "DartLab in $DARTLAB_DIR ($(cat "$DARTLAB_DIR/.release-tag"))"
 
 # Erste Einrichtung: Dart-Quelle = Autodarts auf diesem Pi. Bestehende
@@ -276,7 +285,7 @@ cat >"$APPS/dartlab.desktop" <<EOF
 Type=Application
 Name=DartLab
 Comment=Darts-Training mit Autodarts
-Exec=$DARTLAB_DIR/dartlab
+Exec=env GDK_BACKEND=x11 $DARTLAB_DIR/dartlab
 Icon=$ICONS/dartlab.png
 Terminal=false
 Categories=Game;SportsGame;
